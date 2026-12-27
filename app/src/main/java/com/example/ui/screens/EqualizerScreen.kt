@@ -67,7 +67,7 @@ fun EqualizerScreen(
                     letterSpacing = 1.6.sp
                 )
                 Text(
-                    text = "FX Equalizer & Bass",
+                    text = "MX Equalizer & Bass",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )

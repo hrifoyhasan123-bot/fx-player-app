@@ -206,7 +206,14 @@ fun LibraryHomeScreen(
                         items(uiState.recentlyPlayed, key = { "recent_${it.uriString}" }) { item ->
                             RecentMediaPillCard(
                                 item = item,
-                                onClick = { onPlayItem(item, uiState.recentlyPlayed) }
+                                onClick = {
+                                    val queue = if (item.mediaType == com.example.data.model.MediaType.AUDIO) {
+                                        uiState.audioTracks
+                                    } else {
+                                        uiState.videos
+                                    }
+                                    onPlayItem(item, queue)
+                                }
                             )
                         }
                     }
@@ -252,7 +259,17 @@ fun LibraryHomeScreen(
                     item = item,
                     isCurrent = isCurrent,
                     isPlaying = isCurrent && playbackState.isPlaying,
-                    onClick = { onPlayItem(item, uiState.filteredAllMedia) },
+                    onClick = {
+                        val queue = when (uiState.activeFilter) {
+                            LibraryFilter.ALL -> if (item.mediaType == com.example.data.model.MediaType.AUDIO) {
+                                uiState.audioTracks
+                            } else {
+                                uiState.videos
+                            }
+                            else -> uiState.filteredAllMedia
+                        }
+                        onPlayItem(item, queue)
+                    },
                     onToggleFavorite = { onToggleFavorite(item) },
                     onAddToPlaylist = { onRequestAddToPlaylist(item) },
                     onRemove = { onRemoveItem(item) },
@@ -359,7 +376,7 @@ private fun StudioHeroHeader(
     ) {
         AsyncImage(
             model = R.drawable.img_studio_banner,
-            contentDescription = "FX PLAYER স্টুডিও ব্যানার",
+            contentDescription = "MX PLAYER স্টুডিও ব্যানার",
             placeholder = previewPainter,
             error = previewPainter,
             modifier = Modifier

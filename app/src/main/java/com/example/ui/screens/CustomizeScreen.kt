@@ -358,7 +358,7 @@ fun CustomizeScreen(
 
                 StudioSwitchRow(
                     title = "Show Home Studio Banner",
-                    subtitle = "Display FX PLAYER hero banner on Home screen",
+                    subtitle = "Display MX PLAYER hero banner on Home screen",
                     checked = preferences.showHeroBanner,
                     onCheckedChange = onSetShowHeroBanner
                 )
@@ -458,7 +458,7 @@ private fun LiveStudioPreviewCard(
     } else {
         null
     }
-    val trackTitle = currentMediaItem?.title ?: "FX Studio • Acoustic Session"
+    val trackTitle = currentMediaItem?.title ?: "MX Studio • Acoustic Session"
     val formatTag = when {
         currentMediaItem?.mediaType == MediaType.VIDEO -> "MP4"
         currentMediaItem != null -> currentMediaItem.mimeType.substringAfter('/').uppercase().take(5)

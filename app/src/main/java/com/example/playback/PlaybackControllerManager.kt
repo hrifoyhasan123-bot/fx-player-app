@@ -144,7 +144,10 @@ class PlaybackControllerManager(
         queueLookup = items.associateBy { it.uriString }
         val mediaItems = items.map { it.toMedia3Item() }
         val targetItem = items[safeIndex]
+        val isLongMedia = targetItem.mediaType == com.example.data.model.MediaType.VIDEO ||
+            targetItem.durationMs > 600_000L
         val startPos = if (resumeFromSavedPosition &&
+            isLongMedia &&
             targetItem.lastPositionMs > 2_000L &&
             (targetItem.durationMs <= 0L || targetItem.lastPositionMs < targetItem.durationMs - 3_000L)
         ) {

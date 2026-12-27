@@ -279,7 +279,12 @@ class MediaLibraryViewModel(
             val item = mediaRepository.importSingleExternalUri(uri)
             isImporting.value = false
             if (item != null) {
-                playbackManager.playMedia(listOf(item), 0, resumeFromSavedPosition = true)
+                val queue = if (item.mediaType == MediaType.AUDIO) {
+                    listOf(item) + uiState.value.audioTracks.filter { it.uriString != item.uriString }
+                } else {
+                    listOf(item) + uiState.value.videos.filter { it.uriString != item.uriString }
+                }
+                playbackManager.playMedia(queue, 0, resumeFromSavedPosition = true)
                 onLoaded(item)
             } else {
                 statusMessage.value = "ফাইলটি প্লে করা যায়নি"
@@ -288,7 +293,23 @@ class MediaLibraryViewModel(
     }
 
     fun playItem(item: MediaItemEntity, queue: List<MediaItemEntity>) {
-        val list = queue.ifEmpty { listOf(item) }
+        val list = if (item.mediaType == MediaType.AUDIO) {
+            val allAudio = uiState.value.audioTracks
+            val isDedicatedAudioQueue = queue.size > 1 && queue.all { it.mediaType == MediaType.AUDIO }
+            when {
+                isDedicatedAudioQueue -> queue
+                allAudio.isNotEmpty() -> {
+                    if (allAudio.any { it.uriString == item.uriString }) {
+                        allAudio
+                    } else {
+                        listOf(item) + allAudio
+                    }
+                }
+                else -> queue.ifEmpty { listOf(item) }
+            }
+        } else {
+            queue.ifEmpty { listOf(item) }
+        }
         val index = list.indexOfFirst { it.uriString == item.uriString }.coerceAtLeast(0)
         playbackManager.playMedia(list, index, resumeFromSavedPosition = true)
         playbackManager.setPlaybackSpeed(uiState.value.preferences.defaultPlaybackSpeed)

@@ -74,7 +74,7 @@ data class UserPreferences(
     val showFormatBadges: Boolean = true,
     val listDensity: ListDensity = ListDensity.COMFORTABLE,
     val showHeroBanner: Boolean = true,
-    val customBannerTagline: String = "আপনার ব্যক্তিগত FX স্টুডিও",
+    val customBannerTagline: String = "আপনার ব্যক্তিগত MX স্টুডিও",
     val defaultPlaybackSpeed: Float = 1.0f,
     val seekIntervalSeconds: Int = 10,
     val controlsAutoHideSeconds: Int = 4,
@@ -165,7 +165,7 @@ class UserPreferencesRepository(private val context: Context) {
             showFormatBadges = prefs[Keys.SHOW_FORMAT_BADGES] ?: true,
             listDensity = density,
             showHeroBanner = prefs[Keys.SHOW_HERO_BANNER] ?: true,
-            customBannerTagline = prefs[Keys.CUSTOM_TAGLINE] ?: "আপনার ব্যক্তিগত FX স্টুডিও",
+            customBannerTagline = prefs[Keys.CUSTOM_TAGLINE] ?: "আপনার ব্যক্তিগত MX স্টুডিও",
             defaultPlaybackSpeed = prefs[Keys.PLAYBACK_SPEED] ?: 1.0f,
             seekIntervalSeconds = prefs[Keys.SEEK_INTERVAL_SEC] ?: 10,
             controlsAutoHideSeconds = prefs[Keys.CONTROLS_AUTO_HIDE_SEC] ?: 4,
@@ -232,7 +232,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     suspend fun setCustomBannerTagline(tagline: String) {
-        context.dataStore.edit { it[Keys.CUSTOM_TAGLINE] = tagline.ifBlank { "আপনার ব্যক্তিগত FX স্টুডিও" } }
+        context.dataStore.edit { it[Keys.CUSTOM_TAGLINE] = tagline.ifBlank { "আপনার ব্যক্তিগত MX স্টুডিও" } }
     }
 
     suspend fun setPlaybackSpeed(speed: Float) {

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "FXPlayer"
+rootProject.name = "MXPlayer"
 
 include(":app")

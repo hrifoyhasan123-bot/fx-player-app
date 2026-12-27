@@ -1,5 +1,5 @@
 {
-  "name": "FX PLAYER",
+  "name": "MX PLAYER",
   "description": "ফোনের লোকাল ভিডিও এবং অডিও চালানোর জন্য সম্পূর্ণ কাস্টমাইজেবল মিডিয়া প্লেয়ার অ্যাপ।",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
