@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FX PLAYER</string>
+    <string name="nav_library">লাইব্রেরি</string>
+    <string name="nav_videos">ভিডিও</string>
+    <string name="nav_audio">অডিও</string>
+    <string name="nav_playlists">প্লেলিস্ট</string>
+    <string name="nav_customize">কাস্টমাইজ</string>
+    <string name="action_add_video">ভিডিও যোগ করুন</string>
+    <string name="action_add_audio">অডিও যোগ করুন</string>
+    <string name="action_add_folder">ফোল্ডার স্ক্যান</string>
+    <string name="search_placeholder">ভিডিও বা অডিও খুঁজুন…</string>
+    <string name="empty_library_title">আপনার মিডিয়া লাইব্রেরি ফাঁকা</string>
+    <string name="empty_library_subtitle">ফোনের ভিডিও বা অডিও ফাইল অথবা পুরো ফোল্ডার যোগ করে দেখা ও শোনা শুরু করুন</string>
+    <string name="continue_playing">আবার শুরু করুন</string>
+    <string name="favorites">পছন্দের তালিকা</string>
+    <string name="recently_played">সাম্প্রতিক</string>
+    <string name="all_media">সব মিডিয়া</string>
+    <string name="play_all">সব চালান</string>
+    <string name="shuffle_play">শাফল চালান</string>
+    <string name="sleep_timer">স্লিপ টাইমার</string>
+    <string name="playback_speed">প্লেব্যাক স্পিড</string>
+    <string name="queue_title">প্লেব্যাক কিউ</string>
+    <string name="create_playlist">নতুন প্লেলিস্ট</string>
+    <string name="delete_from_library">লাইব্রেরি থেকে সরান</string>
+    <string name="background_audio_mode">ব্যাকগ্রাউন্ড অডিও</string>
+    <string name="cd_play_pause">চালান বা বিরতি দিন</string>
+    <string name="cd_next">পরবর্তী ট্র্যাক</string>
+    <string name="cd_previous">পূর্ববর্তী ট্র্যাক</string>
+    <string name="cd_seek_back">পেছনে যান</string>
+    <string name="cd_seek_forward">সামনে যান</string>
+    <string name="cd_fullscreen">পূর্ণস্ক্রিন টগল</string>
+    <string name="cd_favorite">পছন্দের তালিকায় যোগ বা সরান</string>
+    <string name="cd_back">ফিরে যান</string>
+    <string name="cd_close">বন্ধ করুন</string>
+    <string name="cd_more_options">আরও অপশন</string>
+</resources>
